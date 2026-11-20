@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUREL — Luxury Bedding</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f5f3ef;
+      color: #292923;
+      font-family: Georgia, serif;
+    }
+    header {
+      padding: 30px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd8ce;
+    }
+    .logo { font-size: 30px; letter-spacing: 8px; }
+    nav { font: 12px Arial, sans-serif; letter-spacing: 2px; }
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .hero p {
+      font: 11px Arial, sans-serif;
+      letter-spacing: 4px;
+    }
+    h1 {
+      font-size: clamp(48px, 9vw, 100px);
+      font-weight: normal;
+      margin: 25px 0;
+      letter-spacing: 5px;
+    }
+    .description {
+      font-size: 18px;
+      color: #777268;
+    }
+    .button {
+      margin-top: 35px;
+      padding: 17px 35px;
+      border: 1px solid #292923;
+      color: #292923;
+      text-decoration: none;
+      font: 11px Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+    footer {
+      padding: 25px;
+      text-align: center;
+      font: 10px Arial, sans-serif;
+      letter-spacing: 3px;
+      border-top: 1px solid #ddd8ce;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">AUREL</div>
+    <nav>COLLECTION</nav>
+  </header>
+  <main class="hero">
+    <p>THE ART OF SLEEPING</p>
+    <h1>Quiet Luxury.</h1>
+    <div class="description">
+      Thoughtfully made bedding. Timeless comfort.
+    </div>
+    <a href="#" class="button">DISCOVER THE COLLECTION</a>
+  </main>
+  <footer>AUREL — LUXURY BEDDING</footer>
+</body>
+</html>
