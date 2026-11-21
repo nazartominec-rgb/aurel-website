@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/*
+ * Дизайн-система AUREL — Тема 01 «Тиша».
+ * Компоненти використовують лише ролі (bg, fg, muted…), а не конкретні кольори.
+ * Опис системи: docs/design-system.md
+ */
+:root {
+  --bg: #f5f3ef;
+  --surface: #ebe7df;
+  --fg: #292923;
+  --muted: #6b665c;
+  --line: #ddd8ce;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-display: var(--font-cormorant);
+  --font-sans: var(--font-montserrat);
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+}
+
+/* Тимчасова заглушка для фото: легка «лляна» текстура */
+.linen {
+  background-color: var(--surface);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.025) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.02) 0 1px, transparent 1px 4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
