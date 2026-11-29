@@ -27,9 +27,9 @@
 src/
 ├── app/                  # маршрути (App Router)
 ├── components/
-│   ├── ui/               # Button, Container, Placeholder, іконки — без бізнес-логіки
+│   ├── ui/               # Button, Container, Scene, іконки, styles — без бізнес-логіки
 │   ├── layout/           # Header, MobileMenu, Footer, NewsletterForm
-│   └── sections/         # Hero, Collections, ProductGrid, ProductCard
+│   └── sections/         # Hero, Collections, Fabric, ProductGrid, ProductCard
 ├── content/              # статичні дані: products.ts, site.ts
 └── lib/                  # утиліти (з'явиться, коли знадобиться)
 docs/design-system.md     # дизайн-система AUREL
@@ -37,5 +37,6 @@ docs/design-system.md     # дизайн-система AUREL
 
 ## Дизайн-система
 
-Описана в `docs/design-system.md`. Кольори — лише через токени (`bg`, `surface`, `fg`, `muted`, `line`),
-шрифти — `font-display` (Cormorant) і `font-sans` (Montserrat). Нові компоненти будувати з наявних.
+«Колофон», описана в `docs/design-system.md`. Кольори — лише через токени (`canvas`, `paper`, `linen`, `ink`,
+`body`, `muted`, `mist`, `edge`, `deep`, `accent`), шрифти — `font-display` / `.display` (Literata) і `font-sans` (Inter).
+Нові компоненти будувати з наявних.

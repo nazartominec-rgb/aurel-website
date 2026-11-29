@@ -1,35 +1,27 @@
 import Link from "next/link";
-import { footerColumns } from "@/content/site";
+import { footerLinks } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { focusRing } from "@/components/ui/styles";
-import { NewsletterForm } from "./NewsletterForm";
 
-/** Footer · 02 — колонки з підпискою */
+/** Footer · 01 — біла смуга з великою редакційною фразою */
 export function Footer() {
   return (
-    <footer id="contacts" className="border-t border-line bg-surface pt-16 pb-8">
+    <footer id="contacts" className="border-t border-mist bg-paper pt-20 pb-10">
       <Container>
-        <div className="grid gap-12 sm:grid-cols-3 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div className="sm:col-span-3 lg:col-span-1">
-            <p className="font-display text-3xl tracking-[0.3em]">AUREL</p>
-            <NewsletterForm />
-          </div>
-          {footerColumns.map((col) => (
-            <div key={col.title}>
-              <p className="text-[11px] uppercase tracking-[0.25em] text-muted">{col.title}</p>
-              <ul className="mt-4 space-y-3 text-sm">
-                {col.links.map((label) => (
-                  <li key={label}>
-                    <Link href="#" className={`transition-opacity hover:opacity-60 ${focusRing}`}>
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <p className="display max-w-[18ch] text-[40px] sm:text-[54px]">Добраніч — і до зустрічі вранці.</p>
+        <div className="mt-16 flex flex-col gap-6 border-t border-mist pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-display text-xl tracking-[0.18em] text-ink">AUREL</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[15px]">
+            {footerLinks.map((label) => (
+              <li key={label}>
+                <Link href="#" className={`inline-flex min-h-11 items-center text-body hover:text-ink sm:min-h-0 ${focusRing}`}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <p className="mt-16 text-xs text-muted">© AUREL. Усі права захищені.</p>
+        <p className="mt-10 text-[13px] text-muted">© AUREL · Постільна білизна з натуральних тканин</p>
       </Container>
     </footer>
   );

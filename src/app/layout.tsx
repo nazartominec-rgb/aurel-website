@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
-import { Cormorant, Montserrat } from "next/font/google";
+import { Inter, Literata } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant({
-  variable: "--font-cormorant",
+const literata = Literata({
+  variable: "--font-literata",
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: "AUREL — постільна білизна з натуральних тканин: сатин, льон і перкаль. Тиха розкіш для щоденного сну.",
   openGraph: {
     title: "AUREL — постільна білизна преміум-класу",
-    description: "Постільна білизна з натуральних тканин. Створена, щоб служити роками.",
+    description: "Єгипетський сатин, праний льон і перкаль — тканини, що стають кращими з кожною ніччю.",
     locale: "uk_UA",
     type: "website",
   },
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk" className={`${cormorant.variable} ${montserrat.variable} antialiased`}>
+    <html lang="uk" className={`${literata.variable} ${inter.variable} antialiased`}>
       <body className="min-h-screen font-sans">{children}</body>
     </html>
   );

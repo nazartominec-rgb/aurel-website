@@ -1,39 +1,59 @@
 @import "tailwindcss";
 
 /*
- * Дизайн-система AUREL — Тема 01 «Тиша».
- * Компоненти використовують лише ролі (bg, fg, muted…), а не конкретні кольори.
- * Опис системи: docs/design-system.md
+ * Дизайн-система AUREL — «Колофон».
+ * Теплий папір, тонкий серифний заголовок, тонкі лінії, атмосферні сцени.
+ * Компоненти використовують лише ролі токенів. Опис: docs/design-system.md
  */
 :root {
-  --bg: #f5f3ef;
-  --surface: #ebe7df;
-  --fg: #292923;
-  --muted: #6b665c;
-  --line: #ddd8ce;
+  --canvas: #fefffc; /* фон сторінки */
+  --paper: #ffffff; /* картки, футер, світлі секції */
+  --linen: #f9faf7; /* поля вводу, легкі підкладки */
+  --ink: #2c2c2c; /* заголовки */
+  --body: #444141; /* основний текст */
+  --muted: #646464; /* другорядний текст */
+  --mist: #dee2de; /* тонкі лінії та рамки */
+  --edge: #282834; /* нейтральні контури */
+  --deep: #1f1f29; /* темні поверхні */
+  --accent: #2a7cab; /* акцентний контур кнопок */
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-fg: var(--fg);
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+  --color-linen: var(--linen);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
   --color-muted: var(--muted);
-  --color-line: var(--line);
-  --font-display: var(--font-cormorant);
-  --font-sans: var(--font-montserrat);
+  --color-mist: var(--mist);
+  --color-edge: var(--edge);
+  --color-deep: var(--deep);
+  --color-accent: var(--accent);
+  --font-display: var(--font-literata);
+  --font-sans: var(--font-inter);
 }
 
 body {
-  background: var(--bg);
-  color: var(--fg);
+  background: var(--canvas);
+  color: var(--body);
 }
 
-/* Тимчасова заглушка для фото: легка «лляна» текстура */
-.linen {
-  background-color: var(--surface);
-  background-image:
-    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.025) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.02) 0 1px, transparent 1px 4px);
+/* Заголовки: Literata 400, тісний трекінг, без лігатур */
+.display {
+  font-family: var(--font-literata);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--ink);
+  font-feature-settings: "liga" 0;
+  text-wrap: balance;
+}
+
+/* М'яка тінь карток */
+.card-shadow {
+  box-shadow:
+    rgb(0 0 0 / 0.08) 0 1px 1px,
+    rgb(0 0 0 / 0.05) 0 4px 10px;
 }
 
 @media (prefers-reduced-motion: reduce) {

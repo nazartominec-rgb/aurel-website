@@ -1,10 +1,11 @@
 import { eyebrow as eyebrowClass } from "@/components/ui/styles";
 
-export function SectionTitle({ eyebrow, title }: { eyebrow: string; title: string }) {
+export function SectionTitle({ eyebrow, title, lead }: { eyebrow: string; title: string; lead?: string }) {
   return (
-    <div className="mb-10 flex flex-col gap-3 sm:mb-14">
+    <div className="mb-10 max-w-[760px] sm:mb-14">
       <p className={eyebrowClass}>{eyebrow}</p>
-      <h2 className="font-display text-3xl text-balance sm:text-5xl">{title}</h2>
+      <h2 className="display mt-3 text-[34px] sm:text-[48px]">{title}</h2>
+      {lead && <p className="mt-4 text-base leading-relaxed text-muted">{lead}</p>}
     </div>
   );
 }

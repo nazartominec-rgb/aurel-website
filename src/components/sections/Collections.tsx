@@ -1,36 +1,37 @@
 import Link from "next/link";
 import { collections } from "@/content/products";
 import { Container } from "@/components/ui/Container";
-import { Placeholder } from "@/components/ui/Placeholder";
+import { Scene, type SceneKind } from "@/components/ui/Scene";
 import { focusRing } from "@/components/ui/styles";
 import { SectionTitle } from "./SectionTitle";
 
-/** Collections · 02 — асиметрична: одна велика картка та дві малі */
+const sceneFor: Record<string, SceneKind> = { satin: "night", linen: "linen", percale: "dawn" };
+
+/** Collections · 01 — три білі картки зі сценою */
 export function Collections() {
-  const [first, ...rest] = collections;
   return (
-    <section id="collections" className="scroll-mt-4 py-20">
+    <section id="collections" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
-        <SectionTitle eyebrow="Колекції" title="Три тканини — три настрої" />
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Link href="#" className={`group relative block ${focusRing}`}>
-            <Placeholder label={first.name} className="aspect-[4/5] lg:aspect-auto lg:h-full" />
-            <div className="absolute inset-x-0 bottom-0 bg-bg/90 p-6">
-              <h3 className="font-display text-3xl">{first.name}</h3>
-              <p className="mt-1 text-sm text-muted">{first.note}</p>
-            </div>
-          </Link>
-          <div className="grid gap-6">
-            {rest.map((c) => (
-              <Link key={c.slug} href="#" className={`group grid grid-cols-2 items-center gap-6 ${focusRing}`}>
-                <Placeholder label={c.name} className="aspect-square" />
-                <div className="min-w-0">
-                  <h3 className="font-display text-2xl sm:text-3xl">{c.name}</h3>
-                  <p className="mt-2 text-sm text-muted">{c.note}</p>
+        <SectionTitle eyebrow="Колекції" title="Оберіть тканину під свій сон." />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {collections.map((c) => (
+            <Link
+              key={c.slug}
+              href="#"
+              className={`card-shadow group block overflow-hidden rounded-xl border border-mist bg-paper ${focusRing}`}
+            >
+              <Scene id={`col-${c.slug}`} kind={sceneFor[c.slug] ?? "linen"} label={c.name} className="aspect-[4/3]" />
+              <div className="flex items-end justify-between gap-4 p-4">
+                <div>
+                  <h3 className="font-display text-[27px] leading-tight text-ink">{c.name}</h3>
+                  <p className="mt-1 text-[15px] text-muted">{c.note}</p>
                 </div>
-              </Link>
-            ))}
-          </div>
+                <span aria-hidden className="mb-1 text-muted transition-transform group-hover:translate-x-1">
+                  →
+                </span>
+              </div>
+            </Link>
+          ))}
         </div>
       </Container>
     </section>

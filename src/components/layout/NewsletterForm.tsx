@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 /**
- * Форма підписки. Поки що нікуди не надсилає дані:
+ * Форма підписки (зараз не використовується на сторінці). Поки що нікуди не надсилає дані:
  * підключити сервіс розсилки або Supabase перед запуском магазину.
  */
 export function NewsletterForm() {
@@ -28,7 +28,7 @@ export function NewsletterForm() {
       <label htmlFor="newsletter" className="text-sm text-muted">
         Новинки та закриті продажі — раз на місяць
       </label>
-      <div className="mt-3 flex border-b border-fg focus-within:border-b-2">
+      <div className="mt-3 flex border-b border-body bg-linen px-3 focus-within:border-accent">
         <input
           id="newsletter"
           name="email"
@@ -40,7 +40,7 @@ export function NewsletterForm() {
         />
         <button
           type="submit"
-          className="min-h-11 shrink-0 px-2 text-[11px] uppercase tracking-[0.2em] transition-opacity hover:opacity-60"
+          className="min-h-11 shrink-0 px-2 text-[15px] font-medium text-edge transition-opacity hover:opacity-70"
         >
           Підписатися
         </button>
