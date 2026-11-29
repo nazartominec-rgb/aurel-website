@@ -82,3 +82,20 @@ export function Scene({
     </div>
   );
 }
+
+/** Яку сцену показувати для кожної тканини, поки немає фото */
+export const sceneForFabric: Record<string, SceneKind> = { satin: "night", linen: "linen", percale: "dawn" };
+
+/** Окрема сцена для кожного товару, щоб комплекти однієї тканини відрізнялися */
+const sceneForProductSlug: Record<string, SceneKind> = {
+  "satin-ivory": "night",
+  "satin-noir": "meadow",
+  "linen-stone": "linen",
+  "linen-sage": "dawn",
+  "percale-blanc": "linen",
+  "percale-mist": "dawn",
+};
+
+export function sceneForProduct(slug: string, fabric: string): SceneKind {
+  return sceneForProductSlug[slug] ?? sceneForFabric[fabric] ?? "linen";
+}

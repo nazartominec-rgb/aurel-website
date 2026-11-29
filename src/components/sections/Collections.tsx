@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { collections } from "@/content/products";
 import { Container } from "@/components/ui/Container";
-import { Scene, type SceneKind } from "@/components/ui/Scene";
+import { Scene, sceneForFabric } from "@/components/ui/Scene";
 import { focusRing } from "@/components/ui/styles";
 import { SectionTitle } from "./SectionTitle";
-
-const sceneFor: Record<string, SceneKind> = { satin: "night", linen: "linen", percale: "dawn" };
 
 /** Collections · 03 — редакційний список із мініатюрами */
 export function Collections() {
@@ -17,10 +15,10 @@ export function Collections() {
           {collections.map((c) => (
             <li key={c.slug} className="border-b border-mist">
               <Link
-                href="#"
+                href={`/catalog?fabric=${c.slug}`}
                 className={`group grid grid-cols-[88px_1fr_auto] items-center gap-5 py-5 sm:grid-cols-[120px_1fr_1fr_auto] sm:gap-8 ${focusRing}`}
               >
-                <Scene id={`col-${c.slug}`} kind={sceneFor[c.slug] ?? "linen"} label={c.name} className="aspect-square rounded-lg" />
+                <Scene id={`col-${c.slug}`} kind={sceneForFabric[c.slug]} label={c.name} className="aspect-square rounded-lg" />
                 <div className="min-w-0">
                   <h3 className="display text-[32px] sm:text-[40px]">{c.name}</h3>
                   <p className="mt-1 text-[15px] text-muted sm:hidden">{c.note}</p>

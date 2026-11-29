@@ -25,12 +25,14 @@
 
 ```
 src/
-├── app/                  # маршрути (App Router)
+├── app/                  # маршрути: / , /catalog , /products/[slug] , not-found
 ├── components/
 │   ├── ui/               # Button, Container, Scene, іконки, styles — без бізнес-логіки
 │   ├── layout/           # Header, MobileMenu, Footer, NewsletterForm
-│   └── sections/         # Hero, Collections, Fabric, ProductGrid, ProductCard
-├── content/              # статичні дані: products.ts, site.ts
+│   ├── sections/         # Hero, Collections, Fabric, ProductGrid, ProductCard
+│   ├── catalog/          # CatalogView — фільтр і сортування (стан у URL)
+│   └── product/          # ProductOptions — вибір розміру й кольору
+├── content/              # статичні дані: products.ts (товари, розміри, тканини), site.ts
 └── lib/                  # утиліти (з'явиться, коли знадобиться)
 docs/design-system.md     # дизайн-система AUREL
 ```

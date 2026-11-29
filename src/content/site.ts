@@ -1,7 +1,7 @@
 export const mainNav = [
-  { href: "#collections", label: "Колекції" },
-  { href: "#fabric", label: "Тканини" },
-  { href: "#products", label: "Комплекти" },
+  { href: "/catalog", label: "Каталог" },
+  { href: "/#collections", label: "Колекції" },
+  { href: "/#fabric", label: "Тканини" },
 ];
 
 export const footerLinks = [

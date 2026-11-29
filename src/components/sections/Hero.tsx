@@ -16,8 +16,8 @@ export function Hero() {
             Єгипетський сатин, праний льон і перкаль — тканини, що стають кращими з кожною ніччю.
           </p>
           <div className="mt-6">
-            <Button href="#collections" tone="light">
-              Переглянути колекції
+            <Button href="/catalog" tone="light">
+              Перейти до каталогу
             </Button>
           </div>
         </div>
