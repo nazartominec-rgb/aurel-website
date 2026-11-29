@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Noto_Serif_Display } from "next/font/google";
+import { CartProvider } from "@/lib/cart";
 import "./globals.css";
 
 const notoDisplay = Noto_Serif_Display({
@@ -28,7 +29,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="uk" className={`${notoDisplay.variable} ${geist.variable} antialiased`}>
-      <body className="min-h-screen font-sans">{children}</body>
+      <body className="min-h-screen font-sans">
+        <CartProvider>{children}</CartProvider>
+      </body>
     </html>
   );
 }

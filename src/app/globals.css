@@ -17,6 +17,9 @@
   --edge: #1b2236; /* нейтральні контури */
   --deep: #1b2236; /* темні поверхні, заповнені кнопки */
   --accent: #3d5a8a; /* фокус, посилання */
+  --danger: #b42318; /* помилки форм (6.5:1) */
+  --danger-wash: #fef3f2; /* фон блоку помилок */
+  --danger-ink: #7a271a; /* текст блоку помилок (9:1) */
 }
 
 @theme inline {
@@ -30,6 +33,9 @@
   --color-edge: var(--edge);
   --color-deep: var(--deep);
   --color-accent: var(--accent);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-danger-ink: var(--danger-ink);
   --font-display: var(--font-noto-display);
   --font-sans: var(--font-geist);
 }

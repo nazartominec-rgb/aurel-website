@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { mainNav } from "@/content/site";
-import { BagIcon, SunMark } from "@/components/ui/icons";
+import { CartLink } from "@/components/cart/CartLink";
+import { SunMark } from "@/components/ui/icons";
 import { focusRing } from "@/components/ui/styles";
 import { MobileMenu } from "./MobileMenu";
 
@@ -19,7 +20,10 @@ export function Header({ onDark = false }: { onDark?: boolean }) {
           <div className="sm:hidden">
             <MobileMenu />
           </div>
-          <Link href="/" className={`flex min-h-11 items-center gap-2 font-display text-xl tracking-[0.18em] ${focusRing}`}>
+          <Link
+            href="/"
+            className={`flex min-h-11 items-center gap-2 font-display text-xl tracking-[0.18em] ${focusRing}`}
+          >
             <SunMark />
             AUREL
           </Link>
@@ -35,13 +39,7 @@ export function Header({ onDark = false }: { onDark?: boolean }) {
             </Link>
           ))}
         </nav>
-        <Link
-          href="#"
-          className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-current px-3 text-[15px] font-medium sm:px-4 ${focusRing}`}
-        >
-          <BagIcon />
-          <span className="sr-only sm:not-sr-only">Кошик</span>
-        </Link>
+        <CartLink />
       </header>
     </div>
   );

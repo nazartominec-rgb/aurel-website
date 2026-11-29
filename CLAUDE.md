@@ -25,17 +25,25 @@
 
 ```
 src/
-├── app/                  # маршрути: / , /catalog , /products/[slug] , not-found
+├── app/                  # маршрути: / , /catalog , /products/[slug] , /cart , /checkout (+ actions.ts), not-found
 ├── components/
 │   ├── ui/               # Button, Container, Scene, іконки, styles — без бізнес-логіки
 │   ├── layout/           # Header, MobileMenu, Footer, NewsletterForm
 │   ├── sections/         # Hero, Collections, Fabric, ProductGrid, ProductCard
 │   ├── catalog/          # CatalogView — фільтр і сортування (стан у URL)
-│   └── product/          # ProductOptions — вибір розміру й кольору
+│   ├── product/          # ProductOptions — вибір розміру й кольору, «Додати в кошик»
+│   └── cart/             # CartLink, CartView, CheckoutForm
 ├── content/              # статичні дані: products.ts (товари, розміри, тканини), site.ts
-└── lib/                  # утиліти (з'явиться, коли знадобиться)
+└── lib/                  # cart.tsx (кошик у localStorage), orders.ts (перевірка й відправка замовлень)
 docs/design-system.md     # дизайн-система AUREL
 ```
+
+## Замовлення
+
+- Кошик зберігається в браузері (`localStorage`), бази даних немає.
+- Оформлення — Server Action `app/checkout/actions.ts`; ціни завжди перераховуються з `content/products.ts`.
+- Замовлення надходять у Telegram (`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, див. `.env.example`).
+  Без них у продакшені оформлення повертає помилку, щоб замовлення не губилися.
 
 ## Дизайн-система
 

@@ -1,17 +1,19 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { useCart } from "@/lib/cart";
 import { formatPrice, sizes, type Product, type SizeSlug } from "@/content/products";
 import { focusRing } from "@/components/ui/styles";
 
 /**
  * Вибір розміру та кольору, ціна за обраний розмір і кнопка «Додати в кошик».
- * Кошика ще немає — кнопка поки лише підтверджує вибір (див. TODO).
  */
 export function ProductOptions({ product }: { product: Product }) {
   const [size, setSize] = useState<SizeSlug>("double");
   const [color, setColor] = useState(product.colors[0].name);
-  const [message, setMessage] = useState("");
+  const [added, setAdded] = useState("");
+  const { add } = useCart();
 
   const sizeName = sizes.find((s) => s.slug === size)?.name;
 
@@ -78,18 +80,23 @@ export function ProductOptions({ product }: { product: Product }) {
 
       <button
         type="button"
-        onClick={() =>
-          // TODO: підключити кошик (наступний етап)
-          setMessage(
-            `Обрано: ${product.name}, ${sizeName}, ${color.toLowerCase()}. Кошик з’явиться на наступному етапі.`,
-          )
-        }
+        onClick={() => {
+          add({ slug: product.slug, size, color });
+          setAdded(`${sizeName}, ${color.toLowerCase()}`);
+        }}
         className={`mt-8 inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-deep bg-deep px-6 text-[15px] font-medium text-paper transition hover:opacity-90 ${focusRing}`}
       >
         Додати в кошик
       </button>
-      <p role="status" className="mt-3 min-h-6 text-[13px] text-muted">
-        {message}
+      <p role="status" className="mt-3 min-h-6 text-[15px] text-body">
+        {added && (
+          <>
+            Додано в кошик: {added}.{" "}
+            <Link href="/cart" className={`font-medium text-ink underline underline-offset-4 ${focusRing}`}>
+              Перейти до кошика
+            </Link>
+          </>
+        )}
       </p>
     </div>
   );
