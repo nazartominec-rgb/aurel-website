@@ -29,8 +29,8 @@ export function CartView() {
   return (
     <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-14">
       <ul className="border-t border-mist">
-        {items.map((item) => (
-          <CartRow key={itemKey(item)} item={item} />
+        {items.map((item, index) => (
+          <CartRow key={itemKey(item)} item={item} index={index} />
         ))}
       </ul>
       <aside className="card-shadow h-fit rounded-2xl border border-mist bg-paper p-6 lg:sticky lg:top-28">
@@ -66,7 +66,7 @@ export function CartView() {
   );
 }
 
-function CartRow({ item }: { item: CartItem }) {
+function CartRow({ item, index }: { item: CartItem; index: number }) {
   const { setQty, remove } = useCart();
   const product = getProduct(item.slug);
   if (!product) return null;
@@ -78,7 +78,7 @@ function CartRow({ item }: { item: CartItem }) {
     <li className="grid grid-cols-[88px_minmax(0,1fr)] gap-4 border-b border-mist py-5 sm:grid-cols-[120px_minmax(0,1fr)_auto] sm:gap-6">
       <Link href={`/products/${product.slug}`} className={`block ${focusRing}`} tabIndex={-1} aria-hidden>
         <Scene
-          id={`cart-${key}`}
+          id={`cart-${index}`} // лише латиниця й цифри: id використовується в url(#…) градієнтів SVG
           kind={sceneForProduct(product.slug, product.collection)}
           label={product.name}
           className="aspect-[4/5] rounded-lg"

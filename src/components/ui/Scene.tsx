@@ -20,6 +20,7 @@ export function Scene({
   kind: SceneKind;
   label: string;
   className?: string;
+  /** Унікальний на сторінці; лише латиниця, цифри й дефіс — використовується в url(#…) */
   id: string;
 }) {
   const p = palettes[kind];
