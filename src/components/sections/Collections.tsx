@@ -7,32 +7,32 @@ import { SectionTitle } from "./SectionTitle";
 
 const sceneFor: Record<string, SceneKind> = { satin: "night", linen: "linen", percale: "dawn" };
 
-/** Collections · 01 — три білі картки зі сценою */
+/** Collections · 03 — редакційний список із мініатюрами */
 export function Collections() {
   return (
     <section id="collections" className="scroll-mt-24 py-16 sm:py-24">
       <Container>
-        <SectionTitle eyebrow="Колекції" title="Оберіть тканину під свій сон." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <SectionTitle eyebrow="Колекції" title="Каталог тканин." />
+        <ul className="border-t border-mist">
           {collections.map((c) => (
-            <Link
-              key={c.slug}
-              href="#"
-              className={`card-shadow group block overflow-hidden rounded-xl border border-mist bg-paper ${focusRing}`}
-            >
-              <Scene id={`col-${c.slug}`} kind={sceneFor[c.slug] ?? "linen"} label={c.name} className="aspect-[4/3]" />
-              <div className="flex items-end justify-between gap-4 p-4">
-                <div>
-                  <h3 className="font-display text-[27px] leading-tight text-ink">{c.name}</h3>
-                  <p className="mt-1 text-[15px] text-muted">{c.note}</p>
+            <li key={c.slug} className="border-b border-mist">
+              <Link
+                href="#"
+                className={`group grid grid-cols-[88px_1fr_auto] items-center gap-5 py-5 sm:grid-cols-[120px_1fr_1fr_auto] sm:gap-8 ${focusRing}`}
+              >
+                <Scene id={`col-${c.slug}`} kind={sceneFor[c.slug] ?? "linen"} label={c.name} className="aspect-square rounded-lg" />
+                <div className="min-w-0">
+                  <h3 className="display text-[32px] sm:text-[40px]">{c.name}</h3>
+                  <p className="mt-1 text-[15px] text-muted sm:hidden">{c.note}</p>
                 </div>
-                <span aria-hidden className="mb-1 text-muted transition-transform group-hover:translate-x-1">
+                <p className="hidden text-base text-muted sm:block">{c.note}</p>
+                <span aria-hidden className="text-muted transition-transform group-hover:translate-x-1">
                   →
                 </span>
-              </div>
-            </Link>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </Container>
     </section>
   );

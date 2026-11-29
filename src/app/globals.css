@@ -1,21 +1,22 @@
 @import "tailwindcss";
 
 /*
- * Дизайн-система AUREL — «Колофон».
- * Теплий папір, тонкий серифний заголовок, тонкі лінії, атмосферні сцени.
+ * Дизайн-система AUREL — «Нічна галерея».
+ * Світлий папір, тонкий висококонтрастний серифний заголовок, глибокий індиго,
+ * тонкі лінії, атмосферні сцени.
  * Компоненти використовують лише ролі токенів. Опис: docs/design-system.md
  */
 :root {
   --canvas: #fefffc; /* фон сторінки */
   --paper: #ffffff; /* картки, футер, світлі секції */
-  --linen: #f9faf7; /* поля вводу, легкі підкладки */
-  --ink: #2c2c2c; /* заголовки */
-  --body: #444141; /* основний текст */
-  --muted: #646464; /* другорядний текст */
-  --mist: #dee2de; /* тонкі лінії та рамки */
-  --edge: #282834; /* нейтральні контури */
-  --deep: #1f1f29; /* темні поверхні */
-  --accent: #2a7cab; /* акцентний контур кнопок */
+  --linen: #f6f7f9; /* поля вводу, легкі підкладки */
+  --ink: #1b2236; /* заголовки — глибокий індиго */
+  --body: #3a3f4d; /* основний текст */
+  --muted: #5d6270; /* другорядний текст */
+  --mist: #dfe2e8; /* тонкі лінії та рамки */
+  --edge: #1b2236; /* нейтральні контури */
+  --deep: #1b2236; /* темні поверхні, заповнені кнопки */
+  --accent: #3d5a8a; /* фокус, посилання */
 }
 
 @theme inline {
@@ -29,8 +30,8 @@
   --color-edge: var(--edge);
   --color-deep: var(--deep);
   --color-accent: var(--accent);
-  --font-display: var(--font-literata);
-  --font-sans: var(--font-inter);
+  --font-display: var(--font-noto-display);
+  --font-sans: var(--font-geist);
 }
 
 body {
@@ -38,10 +39,10 @@ body {
   color: var(--body);
 }
 
-/* Заголовки: Literata 400, тісний трекінг, без лігатур */
+/* Заголовки: Noto Serif Display 300, тісний трекінг, без лігатур */
 .display {
-  font-family: var(--font-literata);
-  font-weight: 400;
+  font-family: var(--font-noto-display);
+  font-weight: 300;
   letter-spacing: -0.02em;
   line-height: 1.1;
   color: var(--ink);

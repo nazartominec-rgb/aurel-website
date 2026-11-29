@@ -37,6 +37,6 @@ docs/design-system.md     # дизайн-система AUREL
 
 ## Дизайн-система
 
-«Колофон», описана в `docs/design-system.md`. Кольори — лише через токени (`canvas`, `paper`, `linen`, `ink`,
-`body`, `muted`, `mist`, `edge`, `deep`, `accent`), шрифти — `font-display` / `.display` (Literata) і `font-sans` (Inter).
+«Нічна галерея», описана в `docs/design-system.md`. Кольори — лише через токени (`canvas`, `paper`, `linen`, `ink`,
+`body`, `muted`, `mist`, `edge`, `deep`, `accent`), шрифти — `font-display` / `.display` (Noto Serif Display) і `font-sans` (Geist).
 Нові компоненти будувати з наявних.

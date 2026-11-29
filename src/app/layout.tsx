@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Inter, Literata } from "next/font/google";
+import { Geist, Noto_Serif_Display } from "next/font/google";
 import "./globals.css";
 
-const literata = Literata({
-  variable: "--font-literata",
+const notoDisplay = Noto_Serif_Display({
+  variable: "--font-noto-display",
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "500"],
+  weight: ["300", "400"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500"],
 });
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="uk" className={`${literata.variable} ${inter.variable} antialiased`}>
+    <html lang="uk" className={`${notoDisplay.variable} ${geist.variable} antialiased`}>
       <body className="min-h-screen font-sans">{children}</body>
     </html>
   );

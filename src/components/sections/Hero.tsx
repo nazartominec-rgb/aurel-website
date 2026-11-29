@@ -9,7 +9,7 @@ export function Hero() {
       <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 lg:inset-x-8 lg:bottom-8">
         <div className="max-w-[560px] rounded-3xl border border-white/25 bg-white/10 p-6 text-white backdrop-blur-xl sm:p-8">
           <p className="text-[13px] font-medium text-white/85">Постільна білизна AUREL</p>
-          <h1 className="mt-4 font-display text-[40px] leading-[1.1] font-normal tracking-[-0.02em] text-balance sm:text-[54px]">
+          <h1 className="mt-4 font-display text-[40px] leading-[1.1] font-light tracking-[-0.02em] text-balance sm:text-[54px]">
             Сон, про який пишуть повільно.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-white/90">
